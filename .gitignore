@@ -1,0 +1,60 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache & compiled artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing, linting & coverage
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Temporary browser profiles, caches & ML run artifacts
+_edge_tmp_profile/
+**/_edge_tmp_profile/
+.temp_edge_profile*/
+.temp*/
+.cache/
+catboost_info/
+
+# Heavy model weights & binary dataset blobs
+*.safetensors
+*.arrow
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# Heavy local dataset splits & trained model output directories (> 50 MB)
+dataset/train/
+dataset/validation/
+models/
+smoke/models/

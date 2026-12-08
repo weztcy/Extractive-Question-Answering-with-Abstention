@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "tuning_fraction_target": 0.1,
+  "is_subset": false,
+  "subset_limits": {
+    "max_train_rows": null,
+    "max_tuning_rows": null,
+    "max_eval_rows": null
+  },
+  "subset_excluded_counts": {
+    "train": 0,
+    "tuning": 0,
+    "eval": 0
+  },
+  "assignments_file": "splits\\assignments.jsonl",
+  "role_counts": {
+    "train": 117119,
+    "tuning": 13200,
+    "eval": 11873
+  }
+}

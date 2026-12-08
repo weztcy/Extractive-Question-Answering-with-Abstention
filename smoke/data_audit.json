@@ -1,0 +1,481 @@
+{
+  "dataset_contract": {
+    "source_repo": "rajpurkar/squad_v2",
+    "source_config": null,
+    "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+    "downloaded_at_utc": "2026-12-04T01:59:00.892546+00:00",
+    "manifest_rows": {
+      "train": 130319,
+      "validation": 11873
+    },
+    "splits": {
+      "train": {
+        "num_rows": 130319,
+        "columns": [
+          "id",
+          "title",
+          "context",
+          "question",
+          "answers"
+        ],
+        "features": {
+          "id": "Value('string')",
+          "title": "Value('string')",
+          "context": "Value('string')",
+          "question": "Value('string')",
+          "answers": "{'text': List(Value('string')), 'answer_start': List(Value('int32'))}"
+        },
+        "config_name": "squad_v2",
+        "dataset_name": "squad_v2"
+      },
+      "validation": {
+        "num_rows": 11873,
+        "columns": [
+          "id",
+          "title",
+          "context",
+          "question",
+          "answers"
+        ],
+        "features": {
+          "id": "Value('string')",
+          "title": "Value('string')",
+          "context": "Value('string')",
+          "question": "Value('string')",
+          "answers": "{'text': List(Value('string')), 'answer_start': List(Value('int32'))}"
+        },
+        "config_name": "squad_v2",
+        "dataset_name": "squad_v2"
+      }
+    }
+  },
+  "seed": 42,
+  "filtering_rules": [
+    "Exclude rows with duplicate ID, empty question/context, mismatched answer list lengths, or out-of-bounds/mismatched answer character offsets.",
+    "Identify normalized context overlaps between official train and official validation (eval), and exclude any train connected (title, normalized_context) group touching an overlapping context.",
+    "Merge train rows sharing either title or normalized context via Union-Find before carving out ~10% grouped tuning split."
+  ],
+  "raw_split_audit": {
+    "train": {
+      "initial_rows": 130319,
+      "valid_rows": 130319,
+      "invalid_rows": 0,
+      "duplicate_id_within_split": 0,
+      "duplicate_id_across_splits": 0,
+      "empty_question": 0,
+      "empty_context": 0,
+      "answer_list_length_mismatch": 0,
+      "invalid_answer_offset": 0,
+      "answer_text_offset_mismatch": 0,
+      "answerable_rows": 86821,
+      "unanswerable_rows": 43498,
+      "unanswerable_ratio": 0.333781,
+      "multi_reference_rows": 0,
+      "unique_titles": 442,
+      "unique_normalized_contexts": 19029,
+      "contexts_shared_across_multiple_titles": 0,
+      "context_char_length": {
+        "count": 130319,
+        "min": 151,
+        "p25": 561.0,
+        "median": 692.0,
+        "mean": 754.57,
+        "p75": 891.0,
+        "p95": 1324.0,
+        "p99": 1764.0,
+        "max": 3706
+      },
+      "context_word_length": {
+        "count": 130319,
+        "min": 20,
+        "p25": 89.0,
+        "median": 110.0,
+        "mean": 119.61,
+        "p75": 141.0,
+        "p95": 212.0,
+        "p99": 285.0,
+        "max": 653
+      },
+      "question_char_length": {
+        "count": 130319,
+        "min": 1,
+        "p25": 44.0,
+        "median": 55.0,
+        "mean": 58.51,
+        "p75": 69.0,
+        "p95": 96.0,
+        "p99": 120.0,
+        "max": 25651
+      },
+      "question_word_length": {
+        "count": 130319,
+        "min": 1,
+        "p25": 7.0,
+        "median": 9.0,
+        "mean": 9.89,
+        "p75": 12.0,
+        "p95": 16.0,
+        "p99": 20.0,
+        "max": 40
+      },
+      "questions_per_title": {
+        "count": 442,
+        "min": 36,
+        "p25": 228.0,
+        "median": 279.0,
+        "mean": 294.84,
+        "p75": 351.5,
+        "p95": 461.79999999999995,
+        "p99": 661.3299999999979,
+        "max": 883
+      }
+    },
+    "validation": {
+      "initial_rows": 11873,
+      "valid_rows": 11873,
+      "invalid_rows": 0,
+      "duplicate_id_within_split": 0,
+      "duplicate_id_across_splits": 0,
+      "empty_question": 0,
+      "empty_context": 0,
+      "answer_list_length_mismatch": 0,
+      "invalid_answer_offset": 0,
+      "answer_text_offset_mismatch": 0,
+      "answerable_rows": 5928,
+      "unanswerable_rows": 5945,
+      "unanswerable_ratio": 0.500716,
+      "multi_reference_rows": 5927,
+      "unique_titles": 35,
+      "unique_normalized_contexts": 1204,
+      "contexts_shared_across_multiple_titles": 0,
+      "context_char_length": {
+        "count": 11873,
+        "min": 169,
+        "p25": 590.0,
+        "median": 716.0,
+        "mean": 810.97,
+        "p75": 935.0,
+        "p95": 1436.3999999999942,
+        "p99": 2150.0,
+        "max": 4063
+      },
+      "context_word_length": {
+        "count": 11873,
+        "min": 25,
+        "p25": 93.0,
+        "median": 114.0,
+        "mean": 127.91,
+        "p75": 148.0,
+        "p95": 226.0,
+        "p99": 356.0,
+        "max": 629
+      },
+      "question_char_length": {
+        "count": 11873,
+        "min": 12,
+        "p25": 45.0,
+        "median": 57.0,
+        "mean": 59.51,
+        "p75": 71.0,
+        "p95": 98.0,
+        "p99": 123.0,
+        "max": 197
+      },
+      "question_word_length": {
+        "count": 11873,
+        "min": 3,
+        "p25": 8.0,
+        "median": 10.0,
+        "mean": 10.02,
+        "p75": 12.0,
+        "p95": 16.0,
+        "p99": 21.0,
+        "max": 31
+      },
+      "questions_per_title": {
+        "count": 35,
+        "min": 192,
+        "p25": 251.0,
+        "median": 356.0,
+        "mean": 339.23,
+        "p75": 416.5,
+        "p95": 489.59999999999997,
+        "p99": 509.2199999999999,
+        "max": 515
+      }
+    }
+  },
+  "cross_split_raw_overlap": {
+    "overlapping_titles_count": 0,
+    "overlapping_titles_sample": [],
+    "overlapping_normalized_contexts_count": 0,
+    "excluded_from_train_due_to_eval_overlap": 0
+  },
+  "grouped_split_info": {
+    "num_connected_groups": 442,
+    "target_tuning_fraction": 0.1,
+    "picked_high_unans_rows": 8418,
+    "picked_low_unans_rows": 4782
+  },
+  "excluded_reasons": {
+    "subset_excluded_train": 116879,
+    "subset_excluded_tuning": 13120,
+    "subset_excluded_eval": 11793
+  },
+  "final_roles": {
+    "train": {
+      "total": 240,
+      "answerable": 124,
+      "unanswerable": 116,
+      "answerable_ratio": 0.516667,
+      "unanswerable_ratio": 0.483333,
+      "unique_titles": 1,
+      "unique_normalized_contexts": 37,
+      "context_char_length": {
+        "count": 240,
+        "min": 504,
+        "p25": 614.0,
+        "median": 714.0,
+        "mean": 791.12,
+        "p75": 907.0,
+        "p95": 1317.0,
+        "p99": 1592.0,
+        "max": 1592
+      },
+      "context_word_length": {
+        "count": 240,
+        "min": 74,
+        "p25": 96.0,
+        "median": 115.0,
+        "mean": 122.23,
+        "p75": 135.0,
+        "p95": 191.0,
+        "p99": 236.0,
+        "max": 236
+      },
+      "context_char_histogram": [
+        {
+          "bin_start": 0,
+          "bin_end": 300,
+          "label": "0-299",
+          "count": 0
+        },
+        {
+          "bin_start": 300,
+          "bin_end": 600,
+          "label": "300-599",
+          "count": 55
+        },
+        {
+          "bin_start": 600,
+          "bin_end": 900,
+          "label": "600-899",
+          "count": 120
+        },
+        {
+          "bin_start": 900,
+          "bin_end": 1200,
+          "label": "900-1199",
+          "count": 44
+        },
+        {
+          "bin_start": 1200,
+          "bin_end": 1500,
+          "label": "1200-1499",
+          "count": 12
+        },
+        {
+          "bin_start": 1500,
+          "bin_end": 2000,
+          "label": "1500-1999",
+          "count": 9
+        },
+        {
+          "bin_start": 2000,
+          "bin_end": 3000,
+          "label": "2000-3000",
+          "count": 0
+        }
+      ]
+    },
+    "tuning": {
+      "total": 80,
+      "answerable": 35,
+      "unanswerable": 45,
+      "answerable_ratio": 0.4375,
+      "unanswerable_ratio": 0.5625,
+      "unique_titles": 1,
+      "unique_normalized_contexts": 23,
+      "context_char_length": {
+        "count": 80,
+        "min": 501,
+        "p25": 571.0,
+        "median": 716.0,
+        "mean": 741.29,
+        "p75": 883.75,
+        "p95": 1050.8,
+        "p99": 1066.0,
+        "max": 1066
+      },
+      "context_word_length": {
+        "count": 80,
+        "min": 78,
+        "p25": 90.0,
+        "median": 107.0,
+        "mean": 114.97,
+        "p75": 139.5,
+        "p95": 165.0,
+        "p99": 165.0,
+        "max": 165
+      },
+      "context_char_histogram": [
+        {
+          "bin_start": 0,
+          "bin_end": 300,
+          "label": "0-299",
+          "count": 0
+        },
+        {
+          "bin_start": 300,
+          "bin_end": 600,
+          "label": "300-599",
+          "count": 24
+        },
+        {
+          "bin_start": 600,
+          "bin_end": 900,
+          "label": "600-899",
+          "count": 36
+        },
+        {
+          "bin_start": 900,
+          "bin_end": 1200,
+          "label": "900-1199",
+          "count": 20
+        },
+        {
+          "bin_start": 1200,
+          "bin_end": 1500,
+          "label": "1200-1499",
+          "count": 0
+        },
+        {
+          "bin_start": 1500,
+          "bin_end": 2000,
+          "label": "1500-1999",
+          "count": 0
+        },
+        {
+          "bin_start": 2000,
+          "bin_end": 3000,
+          "label": "2000-3000",
+          "count": 0
+        }
+      ]
+    },
+    "eval": {
+      "total": 80,
+      "answerable": 24,
+      "unanswerable": 56,
+      "answerable_ratio": 0.3,
+      "unanswerable_ratio": 0.7,
+      "unique_titles": 1,
+      "unique_normalized_contexts": 25,
+      "context_char_length": {
+        "count": 80,
+        "min": 503,
+        "p25": 604.0,
+        "median": 764.0,
+        "mean": 790.49,
+        "p75": 971.0,
+        "p95": 1310.0,
+        "p99": 1341.0,
+        "max": 1341
+      },
+      "context_word_length": {
+        "count": 80,
+        "min": 76,
+        "p25": 93.25,
+        "median": 118.0,
+        "mean": 123.67,
+        "p75": 146.0,
+        "p95": 200.0,
+        "p99": 219.0,
+        "max": 219
+      },
+      "context_char_histogram": [
+        {
+          "bin_start": 0,
+          "bin_end": 300,
+          "label": "0-299",
+          "count": 0
+        },
+        {
+          "bin_start": 300,
+          "bin_end": 600,
+          "label": "300-599",
+          "count": 19
+        },
+        {
+          "bin_start": 600,
+          "bin_end": 900,
+          "label": "600-899",
+          "count": 39
+        },
+        {
+          "bin_start": 900,
+          "bin_end": 1200,
+          "label": "900-1199",
+          "count": 17
+        },
+        {
+          "bin_start": 1200,
+          "bin_end": 1500,
+          "label": "1200-1499",
+          "count": 5
+        },
+        {
+          "bin_start": 1500,
+          "bin_end": 2000,
+          "label": "1500-1999",
+          "count": 0
+        },
+        {
+          "bin_start": 2000,
+          "bin_end": 3000,
+          "label": "2000-3000",
+          "count": 0
+        }
+      ]
+    }
+  },
+  "post_split_leakage_checks": {
+    "train_tuning_context_overlap": 0,
+    "train_eval_context_overlap": 0,
+    "tuning_eval_context_overlap": 0,
+    "train_tuning_title_overlap": 0,
+    "train_eval_title_overlap": 0,
+    "tuning_eval_title_overlap": 0
+  },
+  "subset_config": {
+    "seed": 42,
+    "tuning_fraction_target": 0.1,
+    "is_subset": true,
+    "subset_limits": {
+      "max_train_rows": 240,
+      "max_tuning_rows": 80,
+      "max_eval_rows": 80
+    },
+    "subset_excluded_counts": {
+      "train": 116879,
+      "tuning": 13120,
+      "eval": 11793
+    },
+    "assignments_file": "splits\\assignments.jsonl",
+    "role_counts": {
+      "train": 240,
+      "tuning": 80,
+      "eval": 80
+    }
+  }
+}

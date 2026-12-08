@@ -1,0 +1,4 @@
+experiment_id,model_name,checkpoint,revision,parameters,epochs,learning_rate,batch_size,max_length,doc_stride,max_answer_length,train_examples,tuning_examples,seed,duration_seconds,best_threshold,tuning_em,tuning_f1,tuning_has_ans_f1,tuning_no_ans_f1,status,warnings
+baseline_always_abstain,always_abstain,rule://always_abstain,n/a,0,0,0.0,0,0,0,0,0,13200,42,0.0974,,33.2121,33.2121,0.0,100.0,completed,
+electra_small,electra_small,google/electra-small-discriminator,fa8239aadc095e9164941d05878b98afe9b953c3,13483522,3,0.00015,32,384,128,30,117119,13200,42,1859.56,0.545899,64.1515,71.798,69.9902,75.4334,completed,
+distilbert_base,distilbert_base,distilbert/distilbert-base-uncased,12040accade4e8a0f71eabdb258fecc2e7e948be,66364418,2,3e-05,32,384,128,30,117119,13200,42,3129.54,-0.219726,58.2121,65.3175,63.9849,67.9973,completed,

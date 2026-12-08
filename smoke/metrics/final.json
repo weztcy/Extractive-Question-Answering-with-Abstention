@@ -1,0 +1,136 @@
+{
+  "split": "eval",
+  "num_eval_examples": 80,
+  "locked_threshold": 0.364158,
+  "metric_units": "percentage (0-100)",
+  "rounding_rule": "4 decimal places in JSON; 2 decimal places in tables/charts.",
+  "evaluator_normalization": "SQuAD v2 official normalization: lowercase, strip ASCII punctuation, remove English articles (a, an, the), collapse whitespace; max over all valid references; empty string scores 1.0 on unanswerable and 0.0 on answerable.",
+  "models": {
+    "always_abstain": {
+      "count_total": 80,
+      "count_answerable": 24,
+      "count_unanswerable": 56,
+      "exact_match": 70.0,
+      "f1": 70.0,
+      "has_ans_exact_match": 0.0,
+      "has_ans_f1": 0.0,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 56,
+        "false_abstentions": 24,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 70.0,
+        "recall": 100.0,
+        "f1": 82.3529
+      }
+    },
+    "electra_small_smoke": {
+      "count_total": 80,
+      "count_answerable": 24,
+      "count_unanswerable": 56,
+      "exact_match": 70.0,
+      "f1": 70.0,
+      "has_ans_exact_match": 0.0,
+      "has_ans_f1": 0.0,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 56,
+        "false_abstentions": 24,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 70.0,
+        "recall": 100.0,
+        "f1": 82.3529
+      }
+    }
+  },
+  "selected_model_name": "electra_small_smoke",
+  "selected_vs_baseline_delta": {
+    "exact_match": 0.0,
+    "f1": 0.0,
+    "has_ans_exact_match": 0.0,
+    "has_ans_f1": 0.0,
+    "no_ans_exact_match": 0.0,
+    "no_ans_f1": 0.0
+  },
+  "validation_tuning_reference": {
+    "split": "tuning",
+    "always_abstain": {
+      "count_total": 80,
+      "count_answerable": 35,
+      "count_unanswerable": 45,
+      "exact_match": 56.25,
+      "f1": 56.25,
+      "has_ans_exact_match": 0.0,
+      "has_ans_f1": 0.0,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 45,
+        "false_abstentions": 35,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 56.25,
+        "recall": 100.0,
+        "f1": 72.0
+      }
+    },
+    "electra_small_smoke": {
+      "count_total": 80,
+      "count_answerable": 35,
+      "count_unanswerable": 45,
+      "exact_match": 56.25,
+      "f1": 56.25,
+      "has_ans_exact_match": 0.0,
+      "has_ans_f1": 0.0,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 45,
+        "false_abstentions": 35,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 56.25,
+        "recall": 100.0,
+        "f1": 72.0
+      }
+    },
+    "candidates_compared": [
+      {
+        "model_name": "electra_small_smoke",
+        "checkpoint": "google/electra-small-discriminator",
+        "tuning_em": 56.25,
+        "tuning_f1": 56.25,
+        "tuning_has_ans_f1": 0.0,
+        "tuning_no_ans_f1": 100.0,
+        "best_threshold": 0.364158,
+        "duration_seconds": 42.11
+      }
+    ]
+  },
+  "eval_window_stats": {
+    "num_examples": 80,
+    "num_windows": 80,
+    "max_length": 384,
+    "doc_stride": 128,
+    "windows_per_example_mean": 1.0,
+    "windows_per_example_max": 1,
+    "windows_per_example_histogram": {
+      "1": 80
+    },
+    "multi_window_examples": 0
+  },
+  "effective_config_ref": {
+    "model_name": "electra_small_smoke",
+    "checkpoint": "google/electra-small-discriminator",
+    "revision": "fa8239aadc095e9164941d05878b98afe9b953c3",
+    "num_parameters": 13483522,
+    "best_epoch": 1,
+    "threshold": 0.364158,
+    "abstention_rule": "Abstain (no_answer=True) if no valid context span OR (min_null_score - best_span_score) > threshold.",
+    "model_dir": "models/selected"
+  }
+}

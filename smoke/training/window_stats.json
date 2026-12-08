@@ -1,0 +1,44 @@
+{
+  "tokenizer_checkpoint": "google/electra-small-discriminator",
+  "max_length": 384,
+  "doc_stride": 128,
+  "train": {
+    "num_examples": 240,
+    "num_windows": 240,
+    "max_length": 384,
+    "doc_stride": 128,
+    "windows_per_example_mean": 1.0,
+    "windows_per_example_max": 1,
+    "windows_per_example_histogram": {
+      "1": 240
+    },
+    "multi_window_examples": 0,
+    "answerable_examples": 124,
+    "answerable_span_covered": 124,
+    "answerable_span_coverage_ratio": 1.0
+  },
+  "tuning": {
+    "num_examples": 80,
+    "num_windows": 80,
+    "max_length": 384,
+    "doc_stride": 128,
+    "windows_per_example_mean": 1.0,
+    "windows_per_example_max": 1,
+    "windows_per_example_histogram": {
+      "1": 80
+    },
+    "multi_window_examples": 0
+  },
+  "eval": {
+    "num_examples": 80,
+    "num_windows": 80,
+    "max_length": 384,
+    "doc_stride": 128,
+    "windows_per_example_mean": 1.0,
+    "windows_per_example_max": 1,
+    "windows_per_example_histogram": {
+      "1": 80
+    },
+    "multi_window_examples": 0
+  }
+}

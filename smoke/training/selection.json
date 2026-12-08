@@ -1,0 +1,45 @@
+{
+  "selected_model": "electra_small_smoke",
+  "selected_checkpoint": "google/electra-small-discriminator",
+  "selected_revision": "fa8239aadc095e9164941d05878b98afe9b953c3",
+  "selection_criterion": "Highest overall SQuAD v2 Token F1 on grouped tuning split after threshold calibration.",
+  "selected_threshold": 0.364158,
+  "selected_tuning_metrics": {
+    "count_total": 80,
+    "count_answerable": 35,
+    "count_unanswerable": 45,
+    "exact_match": 56.25,
+    "f1": 56.25,
+    "has_ans_exact_match": 0.0,
+    "has_ans_f1": 0.0,
+    "no_ans_exact_match": 100.0,
+    "no_ans_f1": 100.0,
+    "abstention": {
+      "true_positives_no_answer": 45,
+      "false_abstentions": 35,
+      "false_answers_on_unanswerable": 0,
+      "true_negatives_answered": 0,
+      "precision": 56.25,
+      "recall": 100.0,
+      "f1": 72.0
+    }
+  },
+  "baseline_tuning_metrics": {
+    "exact_match": 56.25,
+    "f1": 56.25,
+    "has_ans_f1": 0.0,
+    "no_ans_f1": 100.0
+  },
+  "candidates_compared": [
+    {
+      "model_name": "electra_small_smoke",
+      "checkpoint": "google/electra-small-discriminator",
+      "tuning_em": 56.25,
+      "tuning_f1": 56.25,
+      "tuning_has_ans_f1": 0.0,
+      "tuning_no_ans_f1": 100.0,
+      "best_threshold": 0.364158,
+      "duration_seconds": 42.11
+    }
+  ]
+}

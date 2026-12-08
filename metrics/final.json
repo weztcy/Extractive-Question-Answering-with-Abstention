@@ -1,0 +1,148 @@
+{
+  "split": "eval",
+  "num_eval_examples": 11873,
+  "locked_threshold": 0.545899,
+  "metric_units": "percentage (0-100)",
+  "rounding_rule": "4 decimal places in JSON; 2 decimal places in tables/charts.",
+  "evaluator_normalization": "SQuAD v2 official normalization: lowercase, strip ASCII punctuation, remove English articles (a, an, the), collapse whitespace; max over all valid references; empty string scores 1.0 on unanswerable and 0.0 on answerable.",
+  "models": {
+    "always_abstain": {
+      "count_total": 11873,
+      "count_answerable": 5928,
+      "count_unanswerable": 5945,
+      "exact_match": 50.0969,
+      "f1": 50.0969,
+      "has_ans_exact_match": 0.0506,
+      "has_ans_f1": 0.0506,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 5945,
+        "false_abstentions": 5928,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 50.0716,
+        "recall": 100.0,
+        "f1": 66.7303
+      }
+    },
+    "electra_small": {
+      "count_total": 11873,
+      "count_answerable": 5928,
+      "count_unanswerable": 5945,
+      "exact_match": 69.9486,
+      "f1": 73.14,
+      "has_ans_exact_match": 69.8043,
+      "has_ans_f1": 76.1962,
+      "no_ans_exact_match": 70.0925,
+      "no_ans_f1": 70.0925,
+      "abstention": {
+        "true_positives_no_answer": 4167,
+        "false_abstentions": 824,
+        "false_answers_on_unanswerable": 1778,
+        "true_negatives_answered": 5104,
+        "precision": 83.4903,
+        "recall": 70.0925,
+        "f1": 76.207
+      }
+    }
+  },
+  "selected_model_name": "electra_small",
+  "selected_vs_baseline_delta": {
+    "exact_match": 19.8517,
+    "f1": 23.0431,
+    "has_ans_exact_match": 69.7537,
+    "has_ans_f1": 76.1456,
+    "no_ans_exact_match": -29.9075,
+    "no_ans_f1": -29.9075
+  },
+  "validation_tuning_reference": {
+    "split": "tuning",
+    "always_abstain": {
+      "count_total": 13200,
+      "count_answerable": 8816,
+      "count_unanswerable": 4384,
+      "exact_match": 33.2121,
+      "f1": 33.2121,
+      "has_ans_exact_match": 0.0,
+      "has_ans_f1": 0.0,
+      "no_ans_exact_match": 100.0,
+      "no_ans_f1": 100.0,
+      "abstention": {
+        "true_positives_no_answer": 4384,
+        "false_abstentions": 8816,
+        "false_answers_on_unanswerable": 0,
+        "true_negatives_answered": 0,
+        "precision": 33.2121,
+        "recall": 100.0,
+        "f1": 49.8635
+      }
+    },
+    "electra_small": {
+      "count_total": 13200,
+      "count_answerable": 8816,
+      "count_unanswerable": 4384,
+      "exact_match": 64.1515,
+      "f1": 71.798,
+      "has_ans_exact_match": 58.5413,
+      "has_ans_f1": 69.9902,
+      "no_ans_exact_match": 75.4334,
+      "no_ans_f1": 75.4334,
+      "abstention": {
+        "true_positives_no_answer": 3307,
+        "false_abstentions": 1233,
+        "false_answers_on_unanswerable": 1077,
+        "true_negatives_answered": 7583,
+        "precision": 72.8414,
+        "recall": 75.4334,
+        "f1": 74.1147
+      }
+    },
+    "candidates_compared": [
+      {
+        "model_name": "electra_small",
+        "checkpoint": "google/electra-small-discriminator",
+        "tuning_em": 64.1515,
+        "tuning_f1": 71.798,
+        "tuning_has_ans_f1": 69.9902,
+        "tuning_no_ans_f1": 75.4334,
+        "best_threshold": 0.545899,
+        "duration_seconds": 1859.56
+      },
+      {
+        "model_name": "distilbert_base",
+        "checkpoint": "distilbert/distilbert-base-uncased",
+        "tuning_em": 58.2121,
+        "tuning_f1": 65.3175,
+        "tuning_has_ans_f1": 63.9849,
+        "tuning_no_ans_f1": 67.9973,
+        "best_threshold": -0.219726,
+        "duration_seconds": 3129.54
+      }
+    ]
+  },
+  "eval_window_stats": {
+    "num_examples": 11873,
+    "num_windows": 12134,
+    "max_length": 384,
+    "doc_stride": 128,
+    "windows_per_example_mean": 1.022,
+    "windows_per_example_max": 3,
+    "windows_per_example_histogram": {
+      "1": 11663,
+      "2": 159,
+      "3": 51
+    },
+    "multi_window_examples": 210
+  },
+  "effective_config_ref": {
+    "model_name": "electra_small",
+    "checkpoint": "google/electra-small-discriminator",
+    "revision": "fa8239aadc095e9164941d05878b98afe9b953c3",
+    "num_parameters": 13483522,
+    "best_epoch": 3,
+    "threshold": 0.545899,
+    "abstention_rule": "Abstain (no_answer=True) if no valid context span OR (min_null_score - best_span_score) > threshold.",
+    "model_dir": "models/selected"
+  }
+}

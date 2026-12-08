@@ -1,0 +1,3 @@
+experiment_id,model_name,checkpoint,revision,parameters,epochs,learning_rate,batch_size,max_length,doc_stride,max_answer_length,train_examples,tuning_examples,seed,duration_seconds,best_threshold,tuning_em,tuning_f1,tuning_has_ans_f1,tuning_no_ans_f1,status,warnings
+baseline_always_abstain,always_abstain,rule://always_abstain,n/a,0,0,0.0,0,0,0,0,0,80,42,0.0013,,56.25,56.25,0.0,100.0,completed,
+electra_small_smoke,electra_small_smoke,google/electra-small-discriminator,fa8239aadc095e9164941d05878b98afe9b953c3,13483522,1,0.0001,16,384,128,30,240,80,42,42.11,0.364158,56.25,56.25,0.0,100.0,completed,

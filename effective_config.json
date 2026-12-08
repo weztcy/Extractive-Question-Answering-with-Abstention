@@ -1,0 +1,61 @@
+{
+  "seed": 42,
+  "environment": {
+    "python_version": "3.15.2",
+    "python_executable": "C:\\Users\\Dimas\\Downloads\\nlp\\nlp_projects\\dataset\\Extractive Question Answering with Abstention\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "device": "cuda",
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_vram_gb": 6.0
+  },
+  "dataset": {
+    "source_repo": "rajpurkar/squad_v2",
+    "source_config": null,
+    "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+    "split_meta": {
+      "seed": 42,
+      "tuning_fraction_target": 0.1,
+      "is_subset": false,
+      "subset_limits": {
+        "max_train_rows": null,
+        "max_tuning_rows": null,
+        "max_eval_rows": null
+      },
+      "subset_excluded_counts": {
+        "train": 0,
+        "tuning": 0,
+        "eval": 0
+      },
+      "assignments_file": "splits\\assignments.jsonl",
+      "role_counts": {
+        "train": 117119,
+        "tuning": 13200,
+        "eval": 11873
+      }
+    }
+  },
+  "preprocessing": {
+    "max_length": 384,
+    "doc_stride": 128,
+    "max_answer_length": 30,
+    "n_best_size": 20
+  },
+  "selected_model": {
+    "model_name": "electra_small",
+    "checkpoint": "google/electra-small-discriminator",
+    "revision": "fa8239aadc095e9164941d05878b98afe9b953c3",
+    "num_parameters": 13483522,
+    "best_epoch": 3,
+    "threshold": 0.545899,
+    "abstention_rule": "Abstain (no_answer=True) if no valid context span OR (min_null_score - best_span_score) > threshold.",
+    "model_dir": "models/selected"
+  },
+  "baseline": {
+    "model_name": "always_abstain",
+    "model_dir": "models/always_abstain"
+  }
+}

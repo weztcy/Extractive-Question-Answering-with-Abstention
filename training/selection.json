@@ -1,0 +1,55 @@
+{
+  "selected_model": "electra_small",
+  "selected_checkpoint": "google/electra-small-discriminator",
+  "selected_revision": "fa8239aadc095e9164941d05878b98afe9b953c3",
+  "selection_criterion": "Highest overall SQuAD v2 Token F1 on grouped tuning split after threshold calibration.",
+  "selected_threshold": 0.545899,
+  "selected_tuning_metrics": {
+    "count_total": 13200,
+    "count_answerable": 8816,
+    "count_unanswerable": 4384,
+    "exact_match": 64.1515,
+    "f1": 71.798,
+    "has_ans_exact_match": 58.5413,
+    "has_ans_f1": 69.9902,
+    "no_ans_exact_match": 75.4334,
+    "no_ans_f1": 75.4334,
+    "abstention": {
+      "true_positives_no_answer": 3307,
+      "false_abstentions": 1233,
+      "false_answers_on_unanswerable": 1077,
+      "true_negatives_answered": 7583,
+      "precision": 72.8414,
+      "recall": 75.4334,
+      "f1": 74.1147
+    }
+  },
+  "baseline_tuning_metrics": {
+    "exact_match": 33.2121,
+    "f1": 33.2121,
+    "has_ans_f1": 0.0,
+    "no_ans_f1": 100.0
+  },
+  "candidates_compared": [
+    {
+      "model_name": "electra_small",
+      "checkpoint": "google/electra-small-discriminator",
+      "tuning_em": 64.1515,
+      "tuning_f1": 71.798,
+      "tuning_has_ans_f1": 69.9902,
+      "tuning_no_ans_f1": 75.4334,
+      "best_threshold": 0.545899,
+      "duration_seconds": 1859.56
+    },
+    {
+      "model_name": "distilbert_base",
+      "checkpoint": "distilbert/distilbert-base-uncased",
+      "tuning_em": 58.2121,
+      "tuning_f1": 65.3175,
+      "tuning_has_ans_f1": 63.9849,
+      "tuning_no_ans_f1": 67.9973,
+      "best_threshold": -0.219726,
+      "duration_seconds": 3129.54
+    }
+  ]
+}
